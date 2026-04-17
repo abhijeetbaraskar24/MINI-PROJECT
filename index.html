@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Payment Comparison Tool | Smart Payment Advisor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Dark Mode Toggle Button -->
+<button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <h1>💳 E-Payment Comparison Tool</h1>
+        <p>Compare UPI, Net Banking, Credit Cards, Digital Wallets, BNPL & Crypto | Smart AI Recommendations</p>
+    </header>
+
+    <!-- Search Box -->
+    <input type="text" id="searchInput" placeholder="🔍 Search payment method by name, fees, or features..." class="search-box" onkeyup="filterTable()">
+
+    <!-- Comparison Table Section -->
+    <section class="comparison-section">
+        <h2>📊 Payment Methods Comparison</h2>
+        <div class="table-wrapper">
+            <table id="paymentTable">
+                <thead>
+                    <tr>
+                        <th>Payment Method</th>
+                        <th>Transaction Fees</th>
+                        <th>Speed</th>
+                        <th>Daily Limit (₹)</th>
+                        <th>Availability</th>
+                        <th>Rewards/Cashback</th>
+                        <th>Security</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- JS will populate -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Compare Two Methods Tool -->
+    <section class="compare-section">
+        <h2>🔍 Compare Two Payment Methods</h2>
+        <div class="compare-tool">
+            <select id="compareMethod1">
+                <option value="">Select Method 1</option>
+            </select>
+            <span>vs</span>
+            <select id="compareMethod2">
+                <option value="">Select Method 2</option>
+            </select>
+            <button onclick="compareMethods()">Compare →</button>
+        </div>
+        <div id="compareResult" class="compare-result"></div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="chart-section">
+        <h2>📈 Visual Comparison (Speed vs Fees)</h2>
+        <canvas id="comparisonChart" width="800" height="400"></canvas>
+    </section>
+
+    <!-- Smart Recommendation Engine -->
+    <section class="recommendation-section">
+        <h2>🤖 Smart Payment Advisor</h2>
+        <div class="advisor-form">
+            <div class="form-group">
+                <label>💰 Transaction Amount (₹):</label>
+                <input type="number" id="amount" placeholder="e.g., 5000" value="5000">
+            </div>
+            <div class="form-group">
+                <label>⏱️ Urgency Level:</label>
+                <select id="urgency">
+                    <option value="low">Low (Can wait 1-2 days)</option>
+                    <option value="medium">Medium (Same day)</option>
+                    <option value="high">High (Instant/Within minutes)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>🎯 Preference:</label>
+                <select id="preference">
+                    <option value="balanced">Balanced (Fees + Speed)</option>
+                    <option value="lowcost">Lowest Fees</option>
+                    <option value="fastest">Fastest Speed</option>
+                </select>
+            </div>
+            <button id="recommendBtn">🔍 Recommend Best Payment Method</button>
+        </div>
+        <div id="recommendationResult" class="recommendation-card">
+            <!-- Result appears here -->
+        </div>
+    </section>
+
+    <!-- Download Report -->
+    <div class="download-section">
+        <button onclick="downloadReport()" class="download-btn">📥 Download Comparison Report</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 E-Payment Comparison Tool | Data for educational purposes | Mini Project - SPPU IT</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
